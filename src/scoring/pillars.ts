@@ -1,3 +1,7 @@
+/**
+ * Pillar and overall impact scoring (assignment categories D2/D3).
+ * Thresholds and weights mirror `metrics.md` / `thresholds.ts`.
+ */
 import type { ContributorBucket } from "../normalize/types.js";
 import { clamp } from "./math.js";
 import {
