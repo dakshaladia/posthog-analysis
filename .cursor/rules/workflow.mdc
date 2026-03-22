@@ -1,0 +1,7 @@
+---
+alwaysApply: true
+---
+- NEVER implement entire system at once
+- Always break into steps
+- Validate outputs before moving forward
+- Ask for confirmation when unclear

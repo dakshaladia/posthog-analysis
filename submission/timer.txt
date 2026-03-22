@@ -1,0 +1,4 @@
+# Assignment timer (project.md): start when you begin, stop when you finish; paste the value you report.
+# Example: 1h 27m
+
+elapsed:

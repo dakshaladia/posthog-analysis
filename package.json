@@ -1,0 +1,33 @@
+{
+  "name": "posthog-impact-analysis",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "config:print": "node --import tsx src/config/print-config.ts",
+    "fetch:snapshot": "node --import tsx scripts/fetch-snapshot.ts",
+    "build:rollup": "node --import tsx scripts/build-rollup.ts",
+    "verify:golden": "node --import tsx scripts/verify-scoring-golden.ts",
+    "build:leaderboard": "node --import tsx scripts/build-leaderboard.ts",
+    "web:sync": "node --import tsx scripts/sync-web-leaderboard.ts",
+    "web:dev": "npm run web:sync && vite --config web/vite.config.ts",
+    "web:build": "npm run web:sync && vite build --config web/vite.config.ts",
+    "build:deploy-web": "npm run web:sync && vite build --config web/vite.config.ts && npm run perf:check",
+    "web:preview": "vite preview --config web/vite.config.ts",
+    "perf:check": "node --import tsx scripts/perf-check-dist.ts",
+    "spotcheck:data": "node --import tsx scripts/data-spotcheck.ts",
+    "submission:validate": "node --import tsx scripts/validate-submission.ts",
+    "submission:export": "node --import tsx scripts/export-agent-sessions.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

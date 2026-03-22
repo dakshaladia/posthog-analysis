@@ -1,0 +1,7 @@
+---
+alwaysApply: true
+---
+- Prefer interpretable metrics over black-box ML
+- Normalize all metrics
+- Highlight tradeoffs and biases
+- Include time-based metrics (e.g., code longevity)xs

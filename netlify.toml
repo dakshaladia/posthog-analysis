@@ -1,0 +1,4 @@
+# G1 — Netlify: connect repo → set build to npm ci && npm run build:deploy-web, or rely on this file.
+[build]
+  command = "npm ci && npm run build:deploy-web"
+  publish = "dist-web"

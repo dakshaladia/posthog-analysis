@@ -1,0 +1,12 @@
+---
+alwaysApply: true
+---
+You are building an engineering impact analysis system.
+
+Impact MUST:
+- be multi-dimensional (code, quality, collaboration, ownership)
+- avoid naive metrics
+- be resistant to gaming
+- be explainable
+
+Always justify metrics.

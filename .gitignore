@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets and local env (never commit)
+.env
+.env.*.local
+
+# Build / tooling caches
+dist/
+dist-web/
+*.tsbuildinfo
+.cache/
+
+# Generated data artifacts (reproducible via fetch script)
+data/snapshot.json
+data/rollup.json
+data/leaderboard.json
+web/public/leaderboard.json
+
+# OS / editor
+.DS_Store

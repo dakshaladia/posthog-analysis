@@ -1,0 +1,1 @@
+Open-source pipeline on 90d PostHog/posthog: GraphQL+REST snapshot, bot-filtered rollup, five explainable pillars (shipping, ownership, quality, leverage, business-critical) with drill-down—not raw LOC—ranked for a single-page leader view.
