@@ -13,6 +13,12 @@ const MS_PER_HOUR = 60 * 60 * 1000;
 
 /**
  * D1 — Pure raw metrics for all pillars from one contributor bucket.
+ *
+ * Shipping `completion_rate` is 100% whenever `merged_prs > 0` because the rollup
+ * only contains merged PRs in-window (no open/abandoned PR rows).
+ *
+ * Leverage `review_comments` is counted for audit/export; pillar scoring uses
+ * `reviews_provided` and response-time medians from submitted reviews.
  */
 export function computeAllRawMetrics(bucket: ContributorBucket): AllRawMetrics {
   const merged = bucket.mergedPullsAuthored;

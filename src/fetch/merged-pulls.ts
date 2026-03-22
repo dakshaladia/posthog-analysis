@@ -1,3 +1,10 @@
+/**
+ * Merged PR discovery and enrichment for the analysis window.
+ *
+ * Flow: paginated GraphQL `search` (light fields) → sort by merge time → optional
+ * batched `nodes(ids:)` for reviews, nested review comments, and files (with file
+ * pagination). PRs beyond `ENRICHMENT_MAX_PRS` stay `enrichmentStatus: "none"`.
+ */
 import type { GitHubClient } from "../github/client.js";
 import type { GitHubConfig } from "../config/types.js";
 import type {
@@ -372,6 +379,7 @@ export async function fetchMergedPullsInWindow(
   );
 
   const searchTruncated = searchTotalCount > MAX_SEARCH_RESULTS;
+  /** Reserved for REST-style `incomplete_results`; GraphQL path does not expose it yet. */
   const searchIncomplete = false;
 
   const cap =

@@ -1,10 +1,66 @@
-# Engineer Impact Metrics
+# Engineer impact metrics
 
-This document describes all metrics I think can be valuable to calculate engineer impact in this codebase. The analysis follows a five-pillar model: each pillar produces a score from 0 to 100, and the overall impact score is a weighted sum of these pillar scores.
+This document is the **specification** for the scoring model: what we measure, **over which time period**, how each pillar score is computed (0–100), how the overall score combines them, and **known tradeoffs / biases**. Implementation lives under `src/scoring/` and `src/normalize/` (thresholds mirror this file in `src/scoring/thresholds.ts`).
 
 ---
 
-## Overview: Five Pillars and Weights
+## Analysis window and “period of calculation”
+
+- **Default length:** `WINDOW_DAYS` from the environment (default **90**), matching the assignment minimum for PostHog/posthog.
+- **Boundaries:** At fetch time, `until` is **now** (UTC instant) and `since` is **`windowDays` calendar days earlier** in UTC (`src/fetch/window.ts`). Snapshot metadata stores ISO8601 `since` / `until`.
+- **What the window filters:**
+  - **Merged PRs:** `mergedAt` must fall in **[since, until]** (GraphQL search uses UTC `merged:>=YYYY-MM-DD merged:<=YYYY-MM-DD`, then a precise ISO check).
+  - **Issues:** REST `GET /repos/{owner}/{repo}/issues?state=all&since={since}` — GitHub returns issues with **`updated_at >= since`** (not “created in window”). Old issues that were updated recently can appear.
+- **Single cohort:** Every raw count, rate, and median used in scoring is computed **only from events in that snapshot** (no rolling multi-window averages).
+
+**Operational timestamps (not scoring inputs):** `metadata.fetchedAt`, rollup `generatedAt`, and leaderboard `generatedAt` record when artifacts were built; they do **not** extend the analysis window.
+
+---
+
+## Normalization and overall score
+
+- Each **pillar** produces a **0–100** score from its sub-parts (documented per pillar below).
+- **Overall impact score** (0–100):
+
+  ```
+  impact_score =
+    shipping_score × 0.25 +
+    ownership_score × 0.20 +
+    quality_score × 0.20 +
+    leverage_score × 0.20 +
+    business_criticality_score × 0.15
+  ```
+
+- **Ranking tie-breaks** (after `impact_score`): higher `merged_prs` → higher `reviews_provided` → lower `login` lexicographically (`src/leaderboard/rank.ts`).
+
+---
+
+## Data coverage limits (affect interpretation)
+
+1. **Merged-PR search cap:** GitHub search returns at most **1000** results per query. If more than 1000 PRs merged in the window, the snapshot is **truncated**; metadata flags `mergedPullsSearchTruncated`. Scores then describe the **fetched subset**, not the full repo.
+2. **Enrichment cap:** Reviews, review comments, and file paths are loaded only for the **newest** `ENRICHMENT_MAX_PRS` merged PRs (or all, if unset). PRs without full enrichment contribute to **shipping / ownership / business** (from search payload) but **not** to review-based **quality** (CHANGES_REQUESTED count) or **leverage** (reviews, response times, cross-team counts) for that PR. `rollup.ts` skips attaching reviews/comments when `enrichmentStatus !== "full"`.
+3. **Bots:** Logins in the configured bot list are excluded from contributor buckets (`src/config/default-bots.js` + `BOT_LOGINS_EXTRA`).
+4. **Missing actors:** PRs/issues with no usable `user.login` are omitted from per-person rollups.
+
+---
+
+## Tradeoffs and biases (cross-cutting)
+
+| Topic | Tradeoff |
+|--------|-----------|
+| **Keyword heuristics** | Hotfix / critical / rework labels infer intent from title+body (and path substrings). Fast and reproducible, but **noisy**: jargon, sarcasm, and routine wording move scores. Product signals (labels, projects) are not used. |
+| **“Cross-team” reviews** | Counts PRs where reviewer ≠ author. **Proxy only** — does not know real org structure. |
+| **Issue closure** | Closer is `closed_by` from the issues list API when present; **no timeline backfill** if GitHub omits it (`issue-closer.ts`). Under-counts closures for some issues. |
+| **Quality stability term** | `stability_before_friction = 100 − rework_rate − hotfix_rate − revert_rate` (each rate is count/merged_prs×100). **The same PR can match multiple flags**, so rates are **not mutually exclusive** and can sum past 100% in edge cases; the pillar **clamps** the stability base to [0, 100] before subtracting review friction. |
+| **Shipping “completion rate”** | Rollup includes **merged PRs only** in the window, so `total_prs = merged_prs` in raw metrics → completion is **100% whenever merged_prs > 0**. The sub-part exists for schema symmetry with `metrics.md` wording but does **not** discriminate authors on open/abandoned PRs (those are absent from this rollup). |
+| **Medians** | Lead time, PR size, review response time use **medians** over merged PRs or review samples — robust to outliers, **insensitive** to tail behavior. |
+| **Repo-local only** | Scores reflect **this repository**, not company-wide impact (e.g. design, mentoring, other repos). |
+
+---
+
+## Pillar reference
+
+### Overview: weights
 
 | Pillar | Weight | Focus |
 |--------|--------|-------|
@@ -12,149 +68,71 @@ This document describes all metrics I think can be valuable to calculate enginee
 | Ownership | 20% | End-to-end ownership of work |
 | Quality | 20% | Code stability and review friction |
 | Leverage | 20% | Helping others through reviews |
-| Business Criticality | 15% | Work on high-priority items |
+| Business criticality | 15% | Work on high-priority–like items |
 
 ---
 
-## 1. Shipping Metrics (25% of impact score)
+### 1. Shipping (25%)
 
-Shipping measures an engineer's ability to deliver code quickly and consistently.
+**Raw metrics (windowed merged PRs for the contributor):**
 
-### Raw Metrics
+- `merged_prs`, `total_prs` (equal in current rollup), `median_lead_time_hours` (created → merged), `median_pr_size` (additions + deletions per PR), `completion_rate` (see caveat above).
 
-- **total_prs**: Total number of pull requests authored by the engineer.
-- **merged_prs**: Number of PRs that were successfully merged.
-- **median_lead_time_hours**: Median time in hours from PR creation to merge. Lower is better.
-- **median_pr_size**: Median total lines changed per PR (additions + deletions). Smaller PRs are preferred for review quality.
-- **completion_rate**: Percentage of authored PRs that were merged (merged_prs / total_prs * 100).
+**Sub-score weights (within pillar):** PR count 30%, lead time 30%, PR size 20%, completion rate 20%.
 
-### Scoring Logic
+- **PR count:** `min(merged_prs / 10, 1) × 100`.
+- **Lead time (median hours):** `<24` → 100; `<72` → 80; `<168` → 60; else → 40. If no merged PRs, shipping pillar is 0.
 
-The shipping score is a weighted combination of four components:
-
-- **PR count (30%)**: `min(merged_prs / 10, 1.0) * 100`. Caps at 100 when reaching 10 merged PRs.
-- **Lead time (30%)**:
-  - Under 24 hours: 100
-  - Under 72 hours: 80
-  - Under 168 hours (1 week): 60
-  - 168 hours or more: 40
-- **PR size (20%)**:
-  - Under 500 lines: 100
-  - 500–1000 lines: 90
-  - 1000–2000 lines: 70
-  - Over 2000 lines: 50
-- **Completion rate (20%)**: Direct percentage of PRs merged (0–100).
+**PR size (median lines changed):** `<500` → 100; `<1000` → 90; `<2000` → 70; else → 50.
 
 ---
 
-## 2. Ownership Metrics (20% of impact score)
+### 2. Ownership (20%)
 
-Ownership measures an engineer's ability to own and complete work end-to-end.
+**Raw metrics:**
 
-### Raw Metrics
+- Issues **created** in rollup, **closed** (as attributed closer), **self_closed_issues**, `initiation_completion_rate` = self_closed / issues_created × 100 (0 if no issues created), `long_running_prs` (lead time > 7 days).
 
-- **issues_created**: Total issues created by the engineer.
-- **issues_closed**: Total issues closed by the engineer (includes closing others' issues).
-- **self_closed_issues**: Number of issues that the engineer both created and closed. Indicates end-to-end ownership.
-- **initiation_completion_rate**: Percentage of the engineer's created issues that they also closed (self_closed_issues / issues_created * 100).
-- **long_running_prs**: Number of PRs that took more than 7 days from creation to merge. Used as a proxy for persistence on complex work.
+**Sub-scores:** Issue closure 40%, initiation-completion 30%, persistence 30%.
 
-### Scoring Logic
-
-- **Issue closure (40%)**: `min(issues_closed / 5, 1.0) * 100`. Caps at 100 when reaching 5 closed issues.
-- **Initiation-completion rate (30%)**: Direct percentage, capped at 100.
-- **Persistence (30%)**: `min(long_running_prs / 3, 1.0) * 100`. Rewards engineers who shepherd complex PRs to completion.
+- **Issue closure:** `min(issues_closed / 5, 1) × 100`.
+- **Initiation-completion:** percentage capped at 100.
+- **Persistence:** `min(long_running_prs / 3, 1) × 100`.
 
 ---
 
-## 3. Quality Metrics (20% of impact score)
+### 3. Quality (20%)
 
-Quality measures code stability and review friction.
+**Raw metrics:**
 
-### Raw Metrics
-
-- **merged_prs**: Count of merged PRs (same as Shipping).
-- **hotfix_prs**: PRs whose title or body contains keywords such as "hotfix", "urgent", "critical", "emergency", or "rollback".
-- **rework_prs**: PRs considered to be fixing recent work. A PR is classified as rework if it was created within 7 days after another merged PR by the same engineer and its title or body contains fix-related keywords ("fix", "bug", "issue", "problem").
-- **reverted_prs**: PRs whose title contains "revert".
-- **rework_rate**: Percentage of merged PRs that are rework (rework_prs / merged_prs * 100).
-- **avg_review_iterations**: Average number of "Changes Requested" reviews per merged PR. Higher values indicate more back-and-forth in review.
-- **stability_score**: Starts at 100 and is reduced by rework_rate, hotfix rate, and revert rate: `100 - rework_rate - hotfix_rate - revert_rate`.
-
-### Scoring Logic
-
-- Start with stability_score (0–100).
-- Apply a review friction penalty: `min(avg_review_iterations * 10, 30)`.
-- Final quality score: `max(0, stability_score - review_friction_penalty)`.
+- Counts of merged PRs flagged as **hotfix** (title/body keywords), **rework** (fix keywords + merged sibling within 7 days — see `derive-pr.ts`), **revert** (title). **Rates** = count / `merged_prs` × 100. `avg_review_iterations` = mean count of `CHANGES_REQUESTED` reviews per merged PR (**enriched PRs only**; else 0). `stability_before_friction` as above; final pillar = `max(0, clamp(stability,0,100) − min(avg_iterations×10, 30))`.
 
 ---
 
-## 4. Leverage Metrics (20% of impact score)
+### 4. Leverage (20%)
 
-Leverage measures an engineer's ability to amplify impact through code reviews and collaboration.
+**Raw metrics:**
 
-### Raw Metrics
+- `reviews_provided`: distinct PRs with a submitted review by this login (**enriched PRs only**). `review_comments`: line comments count (**collected** in raw metrics for transparency; **not** a separate pillar sub-score — the model emphasizes submitted reviews). `median_response_hours`: median (PR `created_at` → review `submitted_at`) over reviews with timestamps. `cross_team_reviews`: distinct PRs reviewed where author ≠ reviewer.
 
-- **reviews_provided**: Number of pull requests the engineer has reviewed.
-- **review_comments**: Number of review comments (line-by-line comments on PRs) made by the engineer.
-- **median_response_hours**: Median time in hours from PR creation to when the engineer submitted their review. Lower is better.
-- **cross_team_reviews**: Number of reviews the engineer provided on PRs authored by someone else. Used as a proxy for cross-team collaboration.
-
-### Scoring Logic
-
-- **Review count (40%)**: `min(reviews_provided / 20, 1.0) * 100`. Caps at 100 when reaching 20 reviews.
-- **Response time (30%)**:
-  - Under 4 hours: 100
-  - Under 12 hours: 80
-  - Under 24 hours: 60
-  - 24 hours or more: 40
-- **Cross-team collaboration (30%)**: `min(cross_team_reviews / 10, 1.0) * 100`. Caps at 100 when reaching 10 cross-team reviews.
+**Sub-scores:** Review count 40%, response time 30%, cross-team 30% (caps at 20 and 10 PRs respectively for the normalized components — see `thresholds.ts`).
 
 ---
 
-## 5. Business Criticality Metrics (15% of impact score)
+### 5. Business criticality (15%)
 
-Business Criticality measures work on high-priority features and critical system components.
+**Raw metrics:**
 
-### Raw Metrics
+- Keyword matches for “critical”-like work on **merged PRs** and on **issues the contributor created**. `important_file_prs`: merged PRs where any enriched file path hits heuristic substrings (`keywords.ts`).
 
-- **critical_prs**: PRs whose title or body contains keywords such as "critical", "urgent", "high-priority", "p0", "p1", "incident", "outage", "security", or "vulnerability".
-- **critical_issues**: Issues with the same critical keywords in title or body.
-- **important_file_prs**: PRs that modify files whose paths contain patterns such as "core", "api", "auth", "payment", "database", "security", "migration", or "config". File paths are derived from commits and their modified files.
-- **critical_work_percentage**: Composite of the percentage of PRs that are critical and the percentage of issues that are critical, each weighted 50%.
-
-### Scoring Logic
-
-- **Critical work percentage (60%)**: `(critical_prs / total_prs * 100) * 0.5 + (critical_issues / total_issues * 100) * 0.5`.
-- **Important surface area (40%)**: Percentage of PRs that touch important files: `important_file_prs / total_prs * 100`.
+**Sub-scores:** Critical work % (60%) = average of PR critical % and issue critical %; important surface (40%) = important_file_prs / total_prs × 100.
 
 ---
 
-## 6. Overall Impact Score
+## Data sources (GitHub fields)
 
-The overall impact score is the weighted sum of the five pillar scores:
+- **Pull requests:** author, state, `merged_at`, additions, deletions, title, body, timestamps; plus enriched reviews, review comments, files.
+- **Reviews:** reviewer, state, `submitted_at`.
+- **Issues:** creator, `closed_by`, state, title, body, timestamps.
 
-```
-impact_score = 
-    shipping_score * 0.25 +
-    ownership_score * 0.20 +
-    quality_score * 0.20 +
-    leverage_score * 0.20 +
-    business_criticality_score * 0.15
-```
-
-The result is a value from 0 to 100, with higher scores indicating higher estimated impact.
-
----
-
-## Data Sources
-
-All metrics are computed from GitHub data:
-
-- **Pull requests**: Author, state, merged_at, additions, deletions, title, body, created_at, updated_at.
-- **Reviews**: Reviewer, state (APPROVED, CHANGES_REQUESTED, COMMENTED), submitted_at.
-- **Review comments**: Commenter and created_at.
-- **Commits** (per PR): Author, files (filenames).
-- **Issues**: Creator, closer (closed_by), state, title, body, created_at, closed_at.
-
-PR enrichment (reviews, review comments, commits) is limited to the first N PRs per fetch to manage GitHub API rate limits. Engineers whose contributions appear primarily in non-enriched PRs may have incomplete leverage and quality data.
+For query semantics and caps, see `metadata` inside `data/snapshot.json` after a fetch.

@@ -8,7 +8,8 @@ import { fetchMergedPullsInWindow } from "./merged-pulls.js";
 import { fetchRepoIssuesForWindow } from "./repo-issues.js";
 
 /**
- * Fetch all snapshot inputs from GitHub and assemble a single `Snapshot` object.
+ * Orchestrate one fetch: merged PRs (GraphQL) + issues (REST) for the UTC window in `cfg`.
+ * Rate-limit snapshot in metadata reflects the last client call (typically issues).
  */
 export async function assembleSnapshot(cfg: GitHubConfig): Promise<Snapshot> {
   const client = new GitHubClient(cfg);

@@ -1,3 +1,7 @@
+/**
+ * GitHub REST + GraphQL client: shared auth headers, parses rate limits, retries on 429/403
+ * until reset (with a hard cap) so long-running fetches survive hourly quotas.
+ */
 import type { GitHubConfig } from "../config/types.js";
 import {
   parseRateLimitHeaders,

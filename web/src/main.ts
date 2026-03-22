@@ -1,3 +1,7 @@
+/**
+ * Static leaderboard UI: loads `./leaderboard.json`, renders top 5 + runners-up with
+ * nested disclosure for pillar breakdown (mirrors scoring rationales from the pipeline).
+ */
 import type { LeaderboardPayload, PillarResult, RankedContributor } from "./types.js";
 import "./styles.css";
 
@@ -155,7 +159,7 @@ function renderFooter(payload: LeaderboardPayload): string {
     <p><strong>Snapshot fetched:</strong> ${snap} · <strong>Rollup generated:</strong> ${roll} · <strong>Leaderboard built:</strong> ${gen}</p>
     <p><strong>Ranking:</strong> ${tie}</p>
     <p><strong>Cohort:</strong> ${cohort}</p>
-    <p>Leverage and quality use review data only for PRs that were fully enriched during fetch; see README / snapshot settings.</p>
+    <p>Leverage and quality use review data only for PRs that were fully enriched during fetch; see README, metrics.md, technical.md, and snapshot <code>metadata</code>.</p>
   </footer>`;
 }
 
