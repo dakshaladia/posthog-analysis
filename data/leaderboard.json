@@ -1,0 +1,2326 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-03-21T22:39:43.471Z",
+  "repoFullName": "PostHog/posthog",
+  "since": "2025-12-21T21:51:36.482Z",
+  "until": "2026-03-21T21:51:36.482Z",
+  "snapshotFetchedAt": "2026-03-21T21:55:50.848Z",
+  "rollupGeneratedAt": "2026-03-21T22:27:26.296Z",
+  "cohortNote": "Repo-local impact for PostHog/posthog (not company-wide). Window UTC: 2025-12-21T21:51:36.482Z … 2026-03-21T21:51:36.482Z. 7 bot login(s) excluded from cohort (see rollup.botsExcluded). Shipping completion_rate uses merged-only rollup (total_prs = merged_prs; see scoring rationales). Leverage/quality depend on PR enrichment cap from snapshot fetch.",
+  "tieBreakDescription": "impact_score desc, merged_prs desc, reviews_provided desc, login asc (localeCompare)",
+  "topContributors": [
+    {
+      "login": "patricio-posthog",
+      "impactScore": 66.92142857142858,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 7,
+          "merged_prs": 7,
+          "median_lead_time_hours": 18.103055555555557,
+          "median_pr_size": 201,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 2,
+          "issues_closed": 5,
+          "self_closed_issues": 0,
+          "initiation_completion_rate": 0,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 7,
+          "hotfix_prs": 0,
+          "rework_prs": 2,
+          "reverted_prs": 0,
+          "rework_rate": 28.57142857142857,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 71.42857142857143
+        },
+        "leverage": {
+          "reviews_provided": 22,
+          "review_comments": 14,
+          "median_response_hours": 18.032777777777778,
+          "cross_team_reviews": 16
+        },
+        "business": {
+          "total_prs": 7,
+          "total_issues": 2,
+          "critical_prs": 0,
+          "critical_issues": 0,
+          "important_file_prs": 5
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 91,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 70,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 7,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 18.1h → <24h",
+              "raw": {
+                "median_lead_time_hours": 18.103055555555557,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 201 → <500 lines",
+              "raw": {
+                "median_pr_size": 201,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 7,
+                "merged_prs": 7
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 40,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 5,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 0,
+                "issues_created": 2,
+                "initiation_completion_rate": 0
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 71.42857142857143,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 71.42857142857143,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 28.57142857142857,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 7
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 71.42857142857143
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 88,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 22,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 60,
+              "rationale": "Median hours from PR open to review submit → 12–24h",
+              "raw": {
+                "median_response_hours": 18.032777777777778,
+                "bucket": "12–24h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 16,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 28.571428571428573,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 0,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 0,
+                "critical_issues": 0,
+                "total_prs": 7,
+                "total_issues": 2,
+                "pr_critical_pct": 0,
+                "issue_critical_pct": 0
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 71.42857142857143,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 5,
+                "total_prs": 7
+              }
+            }
+          ]
+        }
+      },
+      "rank": 1
+    },
+    {
+      "login": "pauldambra",
+      "impactScore": 66.0301724137931,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 29,
+          "merged_prs": 29,
+          "median_lead_time_hours": 4.936388888888889,
+          "median_pr_size": 47,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 12,
+          "issues_closed": 22,
+          "self_closed_issues": 0,
+          "initiation_completion_rate": 0,
+          "long_running_prs": 1
+        },
+        "quality": {
+          "merged_prs": 29,
+          "hotfix_prs": 0,
+          "rework_prs": 16,
+          "reverted_prs": 1,
+          "rework_rate": 55.172413793103445,
+          "hotfix_rate": 0,
+          "revert_rate": 3.4482758620689653,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 41.37931034482759
+        },
+        "leverage": {
+          "reviews_provided": 26,
+          "review_comments": 19,
+          "median_response_hours": 0.35,
+          "cross_team_reviews": 20
+        },
+        "business": {
+          "total_prs": 29,
+          "total_issues": 12,
+          "critical_prs": 2,
+          "critical_issues": 1,
+          "important_file_prs": 10
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 29,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 4.9h → <24h",
+              "raw": {
+                "median_lead_time_hours": 4.936388888888889,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 47 → <500 lines",
+              "raw": {
+                "median_pr_size": 47,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 29,
+                "merged_prs": 29
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 50,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 22,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 0,
+                "issues_created": 12,
+                "initiation_completion_rate": 0
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 33.33333333333333,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 1,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 41.37931034482759,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 41.37931034482759,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 55.172413793103445,
+                "hotfix_rate": 0,
+                "revert_rate": 3.4482758620689653,
+                "merged_prs": 29
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 41.37931034482759
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 100,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 26,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median hours from PR open to review submit → <4h",
+              "raw": {
+                "median_response_hours": 0.35,
+                "bucket": "<4h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 20,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 18.362068965517246,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 7.614942528735631,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 2,
+                "critical_issues": 1,
+                "total_prs": 29,
+                "total_issues": 12,
+                "pr_critical_pct": 6.896551724137931,
+                "issue_critical_pct": 8.333333333333332
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 34.48275862068966,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 10,
+                "total_prs": 29
+              }
+            }
+          ]
+        }
+      },
+      "rank": 2
+    },
+    {
+      "login": "andrewm4894",
+      "impactScore": 62.71947368421053,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 25,
+          "merged_prs": 25,
+          "median_lead_time_hours": 2.3380555555555556,
+          "median_pr_size": 62,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 38,
+          "issues_closed": 9,
+          "self_closed_issues": 9,
+          "initiation_completion_rate": 23.684210526315788,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 25,
+          "hotfix_prs": 0,
+          "rework_prs": 18,
+          "reverted_prs": 0,
+          "rework_rate": 72,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 28
+        },
+        "leverage": {
+          "reviews_provided": 39,
+          "review_comments": 89,
+          "median_response_hours": 0.8069444444444445,
+          "cross_team_reviews": 24
+        },
+        "business": {
+          "total_prs": 25,
+          "total_issues": 38,
+          "critical_prs": 1,
+          "critical_issues": 1,
+          "important_file_prs": 10
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 25,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 2.3h → <24h",
+              "raw": {
+                "median_lead_time_hours": 2.3380555555555556,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 62 → <500 lines",
+              "raw": {
+                "median_pr_size": 62,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 25,
+                "merged_prs": 25
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 47.10526315789474,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 9,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 23.684210526315788,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 9,
+                "issues_created": 38,
+                "initiation_completion_rate": 23.684210526315788
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 28,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 28,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 72,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 25
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 28
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 100,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 39,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median hours from PR open to review submit → <4h",
+              "raw": {
+                "median_response_hours": 0.8069444444444445,
+                "bucket": "<4h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 24,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 17.989473684210527,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 3.3157894736842106,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 1,
+                "critical_issues": 1,
+                "total_prs": 25,
+                "total_issues": 38,
+                "pr_critical_pct": 4,
+                "issue_critical_pct": 2.631578947368421
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 40,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 10,
+                "total_prs": 25
+              }
+            }
+          ]
+        }
+      },
+      "rank": 3
+    },
+    {
+      "login": "dmarticus",
+      "impactScore": 60.792857142857144,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 14,
+          "merged_prs": 14,
+          "median_lead_time_hours": 22.529305555555556,
+          "median_pr_size": 114,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 35,
+          "issues_closed": 46,
+          "self_closed_issues": 14,
+          "initiation_completion_rate": 40,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 14,
+          "hotfix_prs": 0,
+          "rework_prs": 13,
+          "reverted_prs": 0,
+          "rework_rate": 92.85714285714286,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 7.142857142857139
+        },
+        "leverage": {
+          "reviews_provided": 17,
+          "review_comments": 14,
+          "median_response_hours": 3.175138888888889,
+          "cross_team_reviews": 12
+        },
+        "business": {
+          "total_prs": 14,
+          "total_issues": 35,
+          "critical_prs": 3,
+          "critical_issues": 6,
+          "important_file_prs": 8
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 14,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 22.5h → <24h",
+              "raw": {
+                "median_lead_time_hours": 22.529305555555556,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 114 → <500 lines",
+              "raw": {
+                "median_pr_size": 114,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 14,
+                "merged_prs": 14
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 52,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 46,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 40,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 14,
+                "issues_created": 35,
+                "initiation_completion_rate": 40
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 7.142857142857139,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 7.142857142857139,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 92.85714285714286,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 14
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 7.142857142857139
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 94,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 85,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 17,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median hours from PR open to review submit → <4h",
+              "raw": {
+                "median_response_hours": 3.175138888888889,
+                "bucket": "<4h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 12,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 34.42857142857143,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 19.285714285714285,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 3,
+                "critical_issues": 6,
+                "total_prs": 14,
+                "total_issues": 35,
+                "pr_critical_pct": 21.428571428571427,
+                "issue_critical_pct": 17.142857142857142
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 57.14285714285714,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 8,
+                "total_prs": 14
+              }
+            }
+          ]
+        }
+      },
+      "rank": 4
+    },
+    {
+      "login": "arthurdedeus",
+      "impactScore": 60.183928571428574,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 10,
+          "merged_prs": 10,
+          "median_lead_time_hours": 21.38111111111111,
+          "median_pr_size": 246.5,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 56,
+          "issues_closed": 28,
+          "self_closed_issues": 27,
+          "initiation_completion_rate": 48.214285714285715,
+          "long_running_prs": 2
+        },
+        "quality": {
+          "merged_prs": 10,
+          "hotfix_prs": 0,
+          "rework_prs": 9,
+          "reverted_prs": 0,
+          "rework_rate": 90,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 10
+        },
+        "leverage": {
+          "reviews_provided": 17,
+          "review_comments": 13,
+          "median_response_hours": 17.80611111111111,
+          "cross_team_reviews": 13
+        },
+        "business": {
+          "total_prs": 10,
+          "total_issues": 56,
+          "critical_prs": 1,
+          "critical_issues": 3,
+          "important_file_prs": 2
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 10,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 21.4h → <24h",
+              "raw": {
+                "median_lead_time_hours": 21.38111111111111,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 247 → <500 lines",
+              "raw": {
+                "median_pr_size": 246.5,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 10,
+                "merged_prs": 10
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 74.46428571428571,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 28,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 48.214285714285715,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 27,
+                "issues_created": 56,
+                "initiation_completion_rate": 48.214285714285715
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 66.66666666666666,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 2,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 10,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 10,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 90,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 10
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 10
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 82,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 85,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 17,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 60,
+              "rationale": "Median hours from PR open to review submit → 12–24h",
+              "raw": {
+                "median_response_hours": 17.80611111111111,
+                "bucket": "12–24h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 13,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 12.607142857142858,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 7.678571428571429,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 1,
+                "critical_issues": 3,
+                "total_prs": 10,
+                "total_issues": 56,
+                "pr_critical_pct": 10,
+                "issue_critical_pct": 5.357142857142857
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 20,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 2,
+                "total_prs": 10
+              }
+            }
+          ]
+        }
+      },
+      "rank": 5
+    }
+  ],
+  "ranksSixToTen": [
+    {
+      "login": "z0br0wn",
+      "impactScore": 59.85,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 1,
+          "merged_prs": 1,
+          "median_lead_time_hours": 0.39805555555555555,
+          "median_pr_size": 16,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 0,
+          "issues_closed": 0,
+          "self_closed_issues": 0,
+          "initiation_completion_rate": 0,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 1,
+          "hotfix_prs": 0,
+          "rework_prs": 0,
+          "reverted_prs": 0,
+          "rework_rate": 0,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 100
+        },
+        "leverage": {
+          "reviews_provided": 12,
+          "review_comments": 5,
+          "median_response_hours": 9.458333333333334,
+          "cross_team_reviews": 12
+        },
+        "business": {
+          "total_prs": 1,
+          "total_issues": 0,
+          "critical_prs": 0,
+          "critical_issues": 0,
+          "important_file_prs": 1
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 73,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 10,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 1,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 0.4h → <24h",
+              "raw": {
+                "median_lead_time_hours": 0.39805555555555555,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 16 → <500 lines",
+              "raw": {
+                "median_pr_size": 16,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 1,
+                "merged_prs": 1
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 0,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 0,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 0,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 0,
+                "issues_created": 0,
+                "initiation_completion_rate": 0
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 100,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 100,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 0,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 1
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 100
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 78,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 60,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 12,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 80,
+              "rationale": "Median hours from PR open to review submit → 4–12h",
+              "raw": {
+                "median_response_hours": 9.458333333333334,
+                "bucket": "4–12h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 12,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 40,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 0,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 0,
+                "critical_issues": 0,
+                "total_prs": 1,
+                "total_issues": 0,
+                "pr_critical_pct": 0,
+                "issue_critical_pct": 0
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 1,
+                "total_prs": 1
+              }
+            }
+          ]
+        }
+      },
+      "rank": 6
+    },
+    {
+      "login": "haacked",
+      "impactScore": 59.84127789046653,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 34,
+          "merged_prs": 34,
+          "median_lead_time_hours": 16.21763888888889,
+          "median_pr_size": 143.5,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 29,
+          "issues_closed": 19,
+          "self_closed_issues": 8,
+          "initiation_completion_rate": 27.586206896551722,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 34,
+          "hotfix_prs": 0,
+          "rework_prs": 31,
+          "reverted_prs": 0,
+          "rework_rate": 91.17647058823529,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 8.82352941176471
+        },
+        "leverage": {
+          "reviews_provided": 39,
+          "review_comments": 112,
+          "median_response_hours": 3.492638888888889,
+          "cross_team_reviews": 21
+        },
+        "business": {
+          "total_prs": 34,
+          "total_issues": 29,
+          "critical_prs": 1,
+          "critical_issues": 3,
+          "important_file_prs": 16
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 34,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 16.2h → <24h",
+              "raw": {
+                "median_lead_time_hours": 16.21763888888889,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 144 → <500 lines",
+              "raw": {
+                "median_pr_size": 143.5,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 34,
+                "merged_prs": 34
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 48.275862068965516,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 19,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 27.586206896551722,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 8,
+                "issues_created": 29,
+                "initiation_completion_rate": 27.586206896551722
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 8.82352941176471,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 8.82352941176471,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 91.17647058823529,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 34
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 8.82352941176471
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 100,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 39,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median hours from PR open to review submit → <4h",
+              "raw": {
+                "median_response_hours": 3.492638888888889,
+                "bucket": "<4h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 21,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 22.809330628803245,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 6.643002028397566,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 1,
+                "critical_issues": 3,
+                "total_prs": 34,
+                "total_issues": 29,
+                "pr_critical_pct": 2.941176470588235,
+                "issue_critical_pct": 10.344827586206897
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 47.05882352941176,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 16,
+                "total_prs": 34
+              }
+            }
+          ]
+        }
+      },
+      "rank": 7
+    },
+    {
+      "login": "thmsobrmlr",
+      "impactScore": 59.59722222222222,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 18,
+          "merged_prs": 18,
+          "median_lead_time_hours": 9.08388888888889,
+          "median_pr_size": 27.5,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 8,
+          "issues_closed": 18,
+          "self_closed_issues": 2,
+          "initiation_completion_rate": 25,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 18,
+          "hotfix_prs": 0,
+          "rework_prs": 15,
+          "reverted_prs": 1,
+          "rework_rate": 83.33333333333334,
+          "hotfix_rate": 0,
+          "revert_rate": 5.555555555555555,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 11.111111111111102
+        },
+        "leverage": {
+          "reviews_provided": 45,
+          "review_comments": 14,
+          "median_response_hours": 3.8491666666666666,
+          "cross_team_reviews": 42
+        },
+        "business": {
+          "total_prs": 18,
+          "total_issues": 8,
+          "critical_prs": 3,
+          "critical_issues": 2,
+          "important_file_prs": 3
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 18,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 9.1h → <24h",
+              "raw": {
+                "median_lead_time_hours": 9.08388888888889,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 28 → <500 lines",
+              "raw": {
+                "median_pr_size": 27.5,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 18,
+                "merged_prs": 18
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 47.5,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 18,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 25,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 2,
+                "issues_created": 8,
+                "initiation_completion_rate": 25
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 11.111111111111102,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 11.111111111111102,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 83.33333333333334,
+                "hotfix_rate": 0,
+                "revert_rate": 5.555555555555555,
+                "merged_prs": 18
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 11.111111111111102
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 100,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 100,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 45,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median hours from PR open to review submit → <4h",
+              "raw": {
+                "median_response_hours": 3.8491666666666666,
+                "bucket": "<4h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 42,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 19.166666666666664,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 20.833333333333332,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 3,
+                "critical_issues": 2,
+                "total_prs": 18,
+                "total_issues": 8,
+                "pr_critical_pct": 16.666666666666664,
+                "issue_critical_pct": 25
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 16.666666666666664,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 3,
+                "total_prs": 18
+              }
+            }
+          ]
+        }
+      },
+      "rank": 8
+    },
+    {
+      "login": "sakce",
+      "impactScore": 58.78235294117647,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 17,
+          "merged_prs": 17,
+          "median_lead_time_hours": 7.212777777777778,
+          "median_pr_size": 27,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 12,
+          "issues_closed": 4,
+          "self_closed_issues": 3,
+          "initiation_completion_rate": 25,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 17,
+          "hotfix_prs": 0,
+          "rework_prs": 13,
+          "reverted_prs": 0,
+          "rework_rate": 76.47058823529412,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 23.529411764705884
+        },
+        "leverage": {
+          "reviews_provided": 18,
+          "review_comments": 12,
+          "median_response_hours": 7.802638888888889,
+          "cross_team_reviews": 13
+        },
+        "business": {
+          "total_prs": 17,
+          "total_issues": 12,
+          "critical_prs": 0,
+          "critical_issues": 0,
+          "important_file_prs": 9
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 100,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 17,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 7.2h → <24h",
+              "raw": {
+                "median_lead_time_hours": 7.212777777777778,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Median lines changed 27 → <500 lines",
+              "raw": {
+                "median_pr_size": 27,
+                "bucket": "<500 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 17,
+                "merged_prs": 17
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 39.5,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 80,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 4,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 25,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 3,
+                "issues_created": 12,
+                "initiation_completion_rate": 25
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 23.529411764705884,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 23.529411764705884,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 76.47058823529412,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 17
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 23.529411764705884
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 90,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 90,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 18,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 80,
+              "rationale": "Median hours from PR open to review submit → 4–12h",
+              "raw": {
+                "median_response_hours": 7.802638888888889,
+                "bucket": "4–12h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 13,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 21.176470588235297,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 0,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 0,
+                "critical_issues": 0,
+                "total_prs": 17,
+                "total_issues": 12,
+                "pr_critical_pct": 0,
+                "issue_critical_pct": 0
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 52.94117647058824,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 9,
+                "total_prs": 17
+              }
+            }
+          ]
+        }
+      },
+      "rank": 9
+    },
+    {
+      "login": "TueHaulund",
+      "impactScore": 57.99444444444445,
+      "rawMetrics": {
+        "shipping": {
+          "total_prs": 9,
+          "merged_prs": 9,
+          "median_lead_time_hours": 4.561111111111111,
+          "median_pr_size": 671,
+          "completion_rate": 100
+        },
+        "ownership": {
+          "issues_created": 0,
+          "issues_closed": 3,
+          "self_closed_issues": 0,
+          "initiation_completion_rate": 0,
+          "long_running_prs": 0
+        },
+        "quality": {
+          "merged_prs": 9,
+          "hotfix_prs": 0,
+          "rework_prs": 4,
+          "reverted_prs": 0,
+          "rework_rate": 44.44444444444444,
+          "hotfix_rate": 0,
+          "revert_rate": 0,
+          "avg_review_iterations": 0,
+          "stability_before_friction": 55.55555555555556
+        },
+        "leverage": {
+          "reviews_provided": 10,
+          "review_comments": 53,
+          "median_response_hours": 7.227222222222222,
+          "cross_team_reviews": 7
+        },
+        "business": {
+          "total_prs": 9,
+          "total_issues": 0,
+          "critical_prs": 0,
+          "critical_issues": 0,
+          "important_file_prs": 8
+        }
+      },
+      "pillars": {
+        "shipping": {
+          "id": "shipping",
+          "displayName": "Shipping",
+          "score": 95,
+          "parts": [
+            {
+              "name": "PR count",
+              "weightWithinPillar": 0.3,
+              "score": 90,
+              "rationale": "min(merged_prs / 10, 1) × 100",
+              "raw": {
+                "merged_prs": 9,
+                "cap": 10
+              }
+            },
+            {
+              "name": "Lead time",
+              "weightWithinPillar": 0.3,
+              "score": 100,
+              "rationale": "Median lead time 4.6h → <24h",
+              "raw": {
+                "median_lead_time_hours": 4.561111111111111,
+                "bucket": "<24h"
+              }
+            },
+            {
+              "name": "PR size",
+              "weightWithinPillar": 0.2,
+              "score": 90,
+              "rationale": "Median lines changed 671 → 500–1000 lines",
+              "raw": {
+                "median_pr_size": 671,
+                "bucket": "500–1000 lines"
+              }
+            },
+            {
+              "name": "Completion rate",
+              "weightWithinPillar": 0.2,
+              "score": 100,
+              "rationale": "Rollup includes merged PRs only; total_prs = merged_prs → 100% when merged > 0.",
+              "raw": {
+                "completion_rate": 100,
+                "total_prs": 9,
+                "merged_prs": 9
+              }
+            }
+          ]
+        },
+        "ownership": {
+          "id": "ownership",
+          "displayName": "Ownership",
+          "score": 24,
+          "parts": [
+            {
+              "name": "Issue closure",
+              "weightWithinPillar": 0.4,
+              "score": 60,
+              "rationale": "min(issues_closed / 5, 1) × 100",
+              "raw": {
+                "issues_closed": 3,
+                "cap": 5
+              }
+            },
+            {
+              "name": "Initiation-completion",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "self_closed_issues / issues_created × 100",
+              "raw": {
+                "self_closed_issues": 0,
+                "issues_created": 0,
+                "initiation_completion_rate": 0
+              }
+            },
+            {
+              "name": "Persistence (long-running PRs)",
+              "weightWithinPillar": 0.3,
+              "score": 0,
+              "rationale": "min(long_running_prs / 3, 1) × 100",
+              "raw": {
+                "long_running_prs": 0,
+                "cap": 3
+              }
+            }
+          ]
+        },
+        "quality": {
+          "id": "quality",
+          "displayName": "Quality",
+          "score": 55.55555555555556,
+          "parts": [
+            {
+              "name": "Stability base",
+              "weightWithinPillar": 1,
+              "score": 55.55555555555556,
+              "rationale": "100 − rework_rate − hotfix_rate − revert_rate (rates are % of merged PRs)",
+              "raw": {
+                "rework_rate": 44.44444444444444,
+                "hotfix_rate": 0,
+                "revert_rate": 0,
+                "merged_prs": 9
+              }
+            },
+            {
+              "name": "Review friction (subtracted)",
+              "weightWithinPillar": 0,
+              "score": 0,
+              "rationale": "Penalty min(avg_iterations × 10, 30); pillar score = max(0, stability − penalty)",
+              "raw": {
+                "avg_review_iterations": 0,
+                "penalty": 0,
+                "final_after_penalty": 55.55555555555556
+              }
+            }
+          ]
+        },
+        "leverage": {
+          "id": "leverage",
+          "displayName": "Leverage",
+          "score": 65,
+          "parts": [
+            {
+              "name": "Reviews (distinct PRs)",
+              "weightWithinPillar": 0.4,
+              "score": 50,
+              "rationale": "min(reviews_provided / 20, 1) × 100",
+              "raw": {
+                "reviews_provided": 10,
+                "cap": 20
+              }
+            },
+            {
+              "name": "Response time",
+              "weightWithinPillar": 0.3,
+              "score": 80,
+              "rationale": "Median hours from PR open to review submit → 4–12h",
+              "raw": {
+                "median_response_hours": 7.227222222222222,
+                "bucket": "4–12h"
+              }
+            },
+            {
+              "name": "Cross-team reviews",
+              "weightWithinPillar": 0.3,
+              "score": 70,
+              "rationale": "Distinct PRs reviewed where author ≠ reviewer; min(... / 10, 1) × 100",
+              "raw": {
+                "cross_team_reviews": 7,
+                "cap": 10
+              }
+            }
+          ]
+        },
+        "businessCriticality": {
+          "id": "business_criticality",
+          "displayName": "Business criticality",
+          "score": 35.55555555555556,
+          "parts": [
+            {
+              "name": "Critical work %",
+              "weightWithinPillar": 0.6,
+              "score": 0,
+              "rationale": "0.5 × (critical_prs/total_prs×100) + 0.5 × (critical_issues/total_issues×100); issue term 0 if no issues created",
+              "raw": {
+                "critical_prs": 0,
+                "critical_issues": 0,
+                "total_prs": 9,
+                "total_issues": 0,
+                "pr_critical_pct": 0,
+                "issue_critical_pct": 0
+              }
+            },
+            {
+              "name": "Important surface",
+              "weightWithinPillar": 0.4,
+              "score": 88.88888888888889,
+              "rationale": "important_file_prs / total_prs × 100",
+              "raw": {
+                "important_file_prs": 8,
+                "total_prs": 9
+              }
+            }
+          ]
+        }
+      },
+      "rank": 10
+    }
+  ],
+  "totalContributorsRanked": 414
+}
